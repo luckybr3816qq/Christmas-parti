@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FireTopUp - Gaming Store</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080b1c;
+ color:white;
+}
+header{
+ padding:22px 15px;
+ text-align:center;
+ background:linear-gradient(120deg,#6415e8,#ed258b,#ff7138);
+}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0}
+.banner{
+ margin:18px;
+ padding:35px 12px;
+ text-align:center;
+ border-radius:20px;
+ background:linear-gradient(130deg,#6818d9,#ed258b,#ff7043);
+}
+.banner h2{font-size:35px;margin:10px}
+.banner h3{color:#ffeb55;font-size:30px}
+.container{padding:15px}
+h2{text-align:center}
+.uid{
+ width:100%;padding:15px;
+ border-radius:10px;border:0;
+ margin:10px 0;font-size:16px;
+}
+.packages{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.package{
+ background:#171b36;
+ border:1px solid #7435e8;
+ border-radius:14px;
+ padding:18px 8px;
+ text-align:center;
+}
+.package h3{color:#ffcb40}
+.package button,.mainbtn{
+ background:linear-gradient(90deg,#7925ed,#ef258c);
+ border:0;color:white;
+ padding:12px 18px;
+ border-radius:9px;
+ font-weight:bold;
+ width:100%;
+}
+.payment{
+ background:#171b36;
+ margin-top:22px;
+ padding:20px;
+ border-radius:15px;
+ text-align:center;
+}
+.note{
+ color:#b9bdd2;
+ font-size:12px;
+ text-align:center;
+ margin-top:25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🔥 FireTopUp</h1>
+<p>Your Gaming Destination 💎</p>
+</header>
+
+<div class="banner">
+<h2>DIAMOND STORE 💎</h2>
+<h3>35% OFF</h3>
+<p>LEVEL UP YOUR GAME!</p>
+</div>
+
+<div class="container">
+<h2>🎮 Select Your Package</h2>
+
+<input class="uid" id="uid"
+placeholder="Enter Free Fire Player UID">
+
+<div class="packages">
+<div class="package">
+<h3>💎 100 Diamonds</h3>
+<p>Starter Pack</p>
+<button onclick="choose('100 Diamonds')">Select</button>
+</div>
+
+<div class="package">
+<h3>💎 310 Diamonds</h3>
+<p>Popular Pack</p>
+<button onclick="choose('310 Diamonds')">Select</button>
+</div>
+
+<div class="package">
+<h3>💎 520 Diamonds</h3>
+<p>Value Pack</p>
+<button onclick="choose('520 Diamonds')">Select</button>
+</div>
+
+<div class="package">
+<h3>💎 1060 Diamonds</h3>
+<p>Mega Pack</p>
+<button onclick="choose('1060 Diamonds')">Select</button>
+</div>
+</div>
+
+<div class="payment">
+<h2>💳 Payment Section</h2>
+<p id="selected">Select a package first</p>
+<p>Payment gateway integration pending.</p>
+<button class="mainbtn" onclick="preview()">
+Continue
+</button>
+<p id="result"></p>
+</div>
+
+<p class="note">
+FireTopUp is an independent fan-made website.
+Not affiliated with or endorsed by Garena.
+No real payment or diamond delivery is available.
+</p>
+</div>
+
+<script>
+let pack="";
+function choose(p){
+ pack=p;
+ document.getElementById("selected").innerText=
+ "Selected: "+p;
+}
+function preview(){
+ let uid=document.getElementById("uid").value.trim();
+ if(!pack){
+ alert("Please select a package");
+ return;
+ }
+ if(!uid){
+ alert("Please enter Player UID");
+ return;
+ }
+ document.getElementById("result").innerText=
+ "Preview only: "+pack+" | UID: "+uid+
+ " | No payment or order created.";
+}
+</script>
+
+</body>
+</html>
